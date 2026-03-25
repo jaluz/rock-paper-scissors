@@ -6,6 +6,18 @@ function getComputerChoice(){
     } else if (result === 1){
         console.log("paper");
     } else ( console.log("scissors"));
-    console.log(result);
 };
 
+function getHumanChoice(){
+    const humanInput = prompt('Rock-Paper-Scissors! \nEnter your choice below:');
+
+    console.log(humanInput);
+}
+
+// players' scores
+const humanScore = 0;
+const computerScore = 0;
+
+function playRound(humanChoice, computerChoice){
+    
+}
