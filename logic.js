@@ -1,33 +1,35 @@
 function getComputerChoice(){
     const result = Math.floor(Math.random() * 3);
-
+    console.log(result);
+    
     if (result === 0){
-        console.log("rock");
+        return 'rock';
     } else if (result === 1){
-        console.log("paper");
-    } else ( console.log("scissors"));
+        return 'paper';
+    } else {
+        return 'scissors'
+    };
 };
 
 function getHumanChoice(){
     const humanInput = prompt('Rock-Paper-Scissors! \nEnter your choice below:');
-
-    console.log(humanInput);
+    return humanInput.toLowerCase();
 }
 
 // players' scores
-const humanScore = 0;
-const computerScore = 0;
+let humanScore = 0;
+let computerScore = 0;
 
 function playRound(humanChoice, computerChoice){
-    const playerChoice = humanChoice.toLowerCase();
 
-    if (playerChoice === 'rock' && computerChoice === 'paper' || playerChoice === 'paper' && computerChoice === 'scissors' || playerChoice === 'scissors' && computerChoice === 'rock'){
-        console.log(`You lose! ${computerChoice} beats ${playerChoice}!\n${humanScore}  -  ${computerScore}`);
+    if (humanChoice === computerChoice){
+        console.log(`It's a draw! Try again\nYour score: ${humanScore} - PC score: ${computerScore}`);
+    } else if ((humanChoice === 'rock' && computerChoice === 'paper') || (humanChoice === 'paper' && computerChoice === 'scissors') || (humanChoice === 'scissors' && computerChoice === 'rock')){
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}!\nYour score: ${humanScore}  -  PC score: ${computerScore}`);
         computerScore++;
-    } else if(playerChoice === computerChoice){
-        console.log(`It's a draw! Try again\n${humanScore} - ${computerScore}`);
-    } else{
-        console.log(`You win! ${playerChoice} beats ${computerChoice}!\n${humanScore} - ${computerChoice}`);
+    }  
+    else {
+        console.log(`You win! ${humanChoice} beats ${computerChoice}!\nYour score: ${humanScore} - PC score: ${computerChoice}`);
         humanScore++;
     }
 }
