@@ -1,3 +1,4 @@
+// Players' choices
 function getComputerChoice() {
     const result = Math.floor(Math.random() * 3);
 
@@ -15,8 +16,8 @@ function getHumanChoice() {
     return humanInput.toLowerCase();
 }
 
-// players' scores
 
+// Game Logic
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
@@ -25,7 +26,9 @@ function playGame() {
 
         if (humanChoice === computerChoice) {
             console.log(`It's a draw! Try again\nMy score: ${humanScore} - PC score: ${computerScore}`);
-        } else if ((humanChoice === 'rock' && computerChoice === 'paper') || (humanChoice === 'paper' && computerChoice === 'scissors') || (humanChoice === 'scissors' && computerChoice === 'rock')) {
+        } else if (
+            (humanChoice === 'rock' && computerChoice === 'paper') || (humanChoice === 'paper' && computerChoice === 'scissors') || (humanChoice === 'scissors' && computerChoice === 'rock')
+        ) {
             computerScore++;
             console.log(`You lose! ${computerChoice} beats ${humanChoice}!\nMy score: ${humanScore}  -  PC score: ${computerScore}`);
         }
@@ -41,15 +44,13 @@ function playGame() {
         playRound(humanSelection, computerSelection);
 
         if (i === 4 && humanScore < computerScore){
-            alert("You lost the game!")
+            alert(`You lost the game :(\nFinal scores:\nMy score: ${humanScore}  -  PC score: ${computerScore}`);
         } else if (i === 4 && humanScore > computerScore){
-            alert("You won the game!")
+            alert(`You won the game!\nFinal scores:\nMy score: ${humanScore}  -  PC score: ${computerScore}`);
         } else if (i === 4 && humanScore === computerScore){
-            alert("It's a draw!")
+            alert(`It's a draw!\nFinal scores:\nMy score: ${humanScore}  -  PC score: ${computerScore}`);
         }
     }
-
-
 }
 
 playGame();
